@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,7 +36,7 @@
       align-items: center;
       justify-content: center;
       padding: 32px 20px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .container {
@@ -45,9 +45,40 @@
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 24px;
-      padding: 40px 28px;
+      padding: 32px 28px 40px 28px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .lang-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--cyan-glow);
+      color: #ffffff;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #06101f;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
     }
 
     .studio-logo {
@@ -69,12 +100,13 @@
       background: linear-gradient(90deg, #38bdf8, #fbbf24);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      direction: ltr;
     }
 
     .tagline {
       font-size: 0.9rem;
       text-transform: uppercase;
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
       color: var(--text-muted);
       margin-bottom: 24px;
     }
@@ -92,7 +124,7 @@
       border-radius: 18px;
       padding: 24px 20px;
       margin-bottom: 32px;
-      text-align: left;
+      text-align: start;
     }
 
     .app-badge {
@@ -100,7 +132,7 @@
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: #fbbf24;
       background: rgba(245, 158, 11, 0.14);
       padding: 4px 10px;
@@ -112,12 +144,14 @@
       font-size: 1.3rem;
       color: #ffffff;
       margin-bottom: 8px;
+      direction: ltr;
+      text-align: start;
     }
 
     .app-card p {
       font-size: 0.95rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .links-row {
@@ -173,12 +207,12 @@
 
     @media (max-width: 480px) {
       .container {
-        padding: 28px 18px;
+        padding: 24px 18px 32px 18px;
       }
       h1 {
         font-size: 1.65rem;
       }
-      .app-card {
+      .app-card, .app-card h2 {
         text-align: center;
       }
     }
@@ -186,34 +220,50 @@
 </head>
 <body>
   <main class="container">
+    <nav class="lang-switcher" aria-label="Language Selector">
+      <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+      <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
+      <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">Français</button>
+    </nav>
+
     <img src="logo.jpeg" alt="NovaTech & Play Logo" class="studio-logo">
     <h1>NovaTech &amp; Play</h1>
-    <p class="tagline">Apps &amp; Games Studio</p>
+    <p class="tagline" id="tagline">Apps &amp; Games Studio</p>
 
-    <p class="bio">
+    <p class="bio" id="bio">
       We design and build intelligent, fast, and user-friendly mobile applications and casual games powered by modern AI and clean engineering.
     </p>
 
     <section class="app-card">
-      <span class="app-badge">Featured Release</span>
+      <span class="app-badge" id="app-badge">Featured Release</span>
       <h2>Domino Score AI</h2>
-      <p>
+      <p id="app-desc">
         Smart domino scorekeeper featuring instant on-device AI camera tile scanning, multi-language support (Arabic, English, French), and clean match history tracking.
       </p>
       <div class="links-row">
-        <a href="https://oualidcherifouc-create.github.io/domino-score-legal" class="btn btn-primary" target="_blank" rel="noopener">
+        <a id="privacy-link" href="https://oualidcherifouc-create.github.io/domino-score-legal" class="btn btn-primary" target="_blank" rel="noopener">
           Privacy Policy &amp; Terms
         </a>
-        <a href="mailto:cherif.dev.support@gmail.com" class="btn btn-secondary">
+        <a id="support-link" href="mailto:cherif.dev.support@gmail.com" class="btn btn-secondary">
           Contact Support
         </a>
       </div>
     </section>
 
     <footer>
-      <p>Developer Contact: <a href="mailto:cherif.dev.support@gmail.com">cherif.dev.support@gmail.com</a></p>
-      <p style="margin-top: 6px;">&copy; 2026 NovaTech &amp; Play. All rights reserved.</p>
+      <p><span id="contact-label">Developer Contact:</span> <a href="mailto:cherif.dev.support@gmail.com">cherif.dev.support@gmail.com</a></p>
+      <p style="margin-top: 6px;" id="copyright">&copy; 2026 NovaTech &amp; Play. All rights reserved.</p>
     </footer>
   </main>
-</body>
-</html>
+
+  <script>
+    const translations = {
+      ar: {
+        dir: 'rtl',
+        tagline: 'استوديو التطبيقات والألعاب الذكية',
+        bio: 'نصمّم ونطوّر تطبيقات هواتف ذكية وألعاباً عصرية تجمع بين سرعة الأداء وتقنيات الذكاء الاصطناعي وتجربة الاستخدام السلسة.',
+        badge: 'الإصدار المميّز',
+        desc: 'تطبيق ذكي لحساب نقاط الدومينو مزوّد بماسح كاميرا فوري بالذكاء الاصطناعي يعمل محلياً على الجهاز، مع دعم اللغات الثلاث (العربية والإنجليزية والفرنسية) وسجل متكامل للمباريات.',
+        privacy: 'سياسة الخصوصية والشروط',
+        privacyUrl: 'https://oualidcherifouc-create.github.io/domino-score-legal?lang=ar',
+        support: '
