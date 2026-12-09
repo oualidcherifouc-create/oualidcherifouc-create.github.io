@@ -6,6 +6,7 @@
   <title>NovaTech &amp; Play — Apps &amp; Games Studio</title>
   <meta name="description" content="Official website of NovaTech & Play — Creators of Domino Score AI and smart mobile applications.">
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="preload" as="image" href="logo.jpeg">
   <style>
     :root {
       --bg-dark: #0a0f1d;
@@ -55,23 +56,29 @@
       justify-content: center;
       gap: 8px;
       margin-bottom: 24px;
+      direction: ltr;
     }
 
     .lang-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 6px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      user-select: none;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
     }
 
     .lang-btn:hover {
       border-color: var(--cyan-glow);
       color: #ffffff;
+    }
+
+    .lang-btn:active {
+      transform: scale(0.96);
     }
 
     .lang-btn.active {
@@ -85,6 +92,7 @@
       width: 132px;
       height: 132px;
       object-fit: cover;
+      background-color: #0d1528;
       border-radius: 28px;
       margin: 0 auto 20px auto;
       display: block;
@@ -220,14 +228,14 @@
 </head>
 <body>
   <main class="container">
-    <nav class="lang-switcher" aria-label="Language Selector">
-      <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
-      <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
-      <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">Français</button>
+    <nav class="lang-switcher notranslate" translate="no" aria-label="Language Selector">
+      <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+      <button type="button" class="lang-btn active" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="fr">Français</button>
     </nav>
 
-    <img src="logo.jpeg" alt="NovaTech & Play Logo" class="studio-logo">
-    <h1>NovaTech &amp; Play</h1>
+    <img src="logo.jpeg" alt="NovaTech & Play Logo" width="132" height="132" fetchpriority="high" decoding="sync" class="studio-logo">
+    <h1 class="notranslate" translate="no">NovaTech &amp; Play</h1>
     <p class="tagline" id="tagline">Apps &amp; Games Studio</p>
 
     <p class="bio" id="bio">
@@ -236,7 +244,7 @@
 
     <section class="app-card">
       <span class="app-badge" id="app-badge">Featured Release</span>
-      <h2>Domino Score AI</h2>
+      <h2 class="notranslate" translate="no">Domino Score AI</h2>
       <p id="app-desc">
         Smart domino scorekeeper featuring instant on-device AI camera tile scanning, multi-language support (Arabic, English, French), and clean match history tracking.
       </p>
@@ -257,13 +265,99 @@
   </main>
 
   <script>
-    const translations = {
-      ar: {
-        dir: 'rtl',
-        tagline: 'استوديو التطبيقات والألعاب الذكية',
-        bio: 'نصمّم ونطوّر تطبيقات هواتف ذكية وألعاباً عصرية تجمع بين سرعة الأداء وتقنيات الذكاء الاصطناعي وتجربة الاستخدام السلسة.',
-        badge: 'الإصدار المميّز',
-        desc: 'تطبيق ذكي لحساب نقاط الدومينو مزوّد بماسح كاميرا فوري بالذكاء الاصطناعي يعمل محلياً على الجهاز، مع دعم اللغات الثلاث (العربية والإنجليزية والفرنسية) وسجل متكامل للمباريات.',
-        privacy: 'سياسة الخصوصية والشروط',
-        privacyUrl: 'https://oualidcherifouc-create.github.io/domino-score-legal?lang=ar',
-        support: '
+    (function () {
+      const translations = {
+        ar: {
+          dir: 'rtl',
+          tagline: 'استوديو التطبيقات والألعاب الذكية',
+          bio: 'نصمّم ونطوّر تطبيقات هواتف ذكية وألعاباً عصرية تجمع بين سرعة الأداء وتقنيات الذكاء الاصطناعي وتجربة الاستخدام السلسة.',
+          badge: 'الإصدار المميّز',
+          desc: 'تطبيق ذكي لحساب نقاط الدومينو مزوّد بماسح كاميرا فوري بالذكاء الاصطناعي يعمل محلياً على الجهاز، مع دعم اللغات الثلاث (العربية والإنجليزية والفرنسية) وسجل متكامل للمباريات.',
+          privacy: 'سياسة الخصوصية والشروط',
+          privacyUrl: 'https://oualidcherifouc-create.github.io/domino-score-legal?lang=ar',
+          support: 'تواصل مع الدعم',
+          contactLabel: 'البريد الرسمي للمطور:',
+          copyright: '© 2026 NovaTech & Play. جميع الحقوق محفوظة.'
+        },
+        en: {
+          dir: 'ltr',
+          tagline: 'Apps & Games Studio',
+          bio: 'We design and build intelligent, fast, and user-friendly mobile applications and casual games powered by modern AI and clean engineering.',
+          badge: 'Featured Release',
+          desc: 'Smart domino scorekeeper featuring instant on-device AI camera tile scanning, multi-language support (Arabic, English, French), and clean match history tracking.',
+          privacy: 'Privacy Policy & Terms',
+          privacyUrl: 'https://oualidcherifouc-create.github.io/domino-score-legal?lang=en',
+          support: 'Contact Support',
+          contactLabel: 'Developer Contact:',
+          copyright: '© 2026 NovaTech & Play. All rights reserved.'
+        },
+        fr: {
+          dir: 'ltr',
+          tagline: 'Studio d’Applications & Jeux',
+          bio: 'Nous concevons et développons des applications mobiles intelligentes, rapides et intuitives ainsi que des jeux propulsés par l’IA moderne.',
+          badge: 'Application Phare',
+          desc: 'Compteur de points de domino intelligent doté d’un scanner caméra IA instantané hors ligne, d’un support trilingue (Arabe, Anglais, Français) et d’un historique complet des parties.',
+          privacy: 'Politique de confidentialité',
+          privacyUrl: 'https://oualidcherifouc-create.github.io/domino-score-legal?lang=fr',
+          support: 'Contacter le support',
+          contactLabel: 'Contact développeur :',
+          copyright: '© 2026 NovaTech & Play. Tous droits réservés.'
+        }
+      };
+
+      const buttons = document.querySelectorAll('.lang-btn');
+
+      function applyLanguage(lang) {
+        const t = translations[lang] || translations.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = t.dir;
+
+        document.getElementById('tagline').textContent = t.tagline;
+        document.getElementById('bio').textContent = t.bio;
+        document.getElementById('app-badge').textContent = t.badge;
+        document.getElementById('app-desc').textContent = t.desc;
+
+        const privacyBtn = document.getElementById('privacy-link');
+        privacyBtn.textContent = t.privacy;
+        privacyBtn.href = t.privacyUrl;
+
+        document.getElementById('support-link').textContent = t.support;
+        document.getElementById('contact-label').textContent = t.contactLabel;
+        document.getElementById('copyright').textContent = t.copyright;
+
+        buttons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        try {
+          localStorage.setItem('novatech_lang', lang);
+        } catch (e) {}
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      let saved = null;
+      try {
+        saved = localStorage.getItem('novatech_lang');
+      } catch (e) {}
+
+      if (saved && translations[saved]) {
+        applyLanguage(saved);
+      } else {
+        const userLang = (navigator.language || 'en').toLowerCase();
+        if (userLang.startsWith('ar')) {
+          applyLanguage('ar');
+        } else if (userLang.startsWith('fr')) {
+          applyLanguage('fr');
+        } else {
+          applyLanguage('en');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
